@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.gheragame",
+      "sha256_cert_fingerprints": [
+        "FC:41:90:0A:1E:18:9F:41:0C:A8:28:FE:A2:6E:CF:E2:15:12:13:A2:64:85:26:6B:A3:CF:10:CE:2B:AC:02:5F"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.gheragame.trial",
+      "sha256_cert_fingerprints": [
+        "8A:5C:7B:6B:E2:0B:73:8F:F4:7E:31:BD:53:AF:A7:62:9E:E9:12:AE:E6:B7:1B:28:12:D2:DD:70:AC:A1:19:E9"
+      ]
+    }
+  }
+]

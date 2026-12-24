@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ghera</title>
+<meta name="description" content="Ghera is a free 3D battle royale that runs in your browser. Play alone or with friends: send a link, land on the island and be the last one standing.">
+<link rel="stylesheet" href="./styles-3c7afec9.css">
+
+<!-- The picture and text that WhatsApp, Instagram and others show for a shared link. Change the address if the game moves. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ghera, the closing circle">
+<meta property="og:description" content="A free 3D battle royale in your browser. Play alone or with friends, no download needed.">
+<meta property="og:url" content="https://gheragame.github.io/">
+<meta property="og:image" content="https://gheragame.github.io/assets/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Lets players put the game on their home screen, where it runs without the browser around it. -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<meta name="theme-color" content="#1d3146">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ghera">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+</head>
+<body>
+
+<canvas id="view"></canvas>
+
+<!-- Everything drawn over the game while playing. Filled in by src/ui/Hud.js. -->
+<div id="hud" hidden>
+  <div id="zone-tint"></div>
+  <div id="powder"></div>
+  <div id="hurt"></div>
+  <div id="scope" hidden></div>
+
+  <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="red-dot" hidden></div>
+  <div id="hitmarker"></div>
+  <div id="damage-direction"></div>
+  <div id="progress" hidden>
+    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><circle id="progress-arc" cx="32" cy="32" r="28" pathLength="100"/></svg>
+    <span id="progress-label"></span>
+  </div>
+
+  <canvas id="compass"></canvas>
+  <div id="marks"></div>
+  <div id="place-name"></div>
+  <p id="hint" hidden></p>
+
+  <div id="standing"><strong id="alive"></strong> alive<span id="teams"></span><br><strong id="kills"></strong> <span id="kills-word"></span></div>
+  <ul id="team"></ul>
+  <ol id="feed"></ol>
+
+  <div id="map" data-action="map">
+    <canvas id="minimap"></canvas>
+    <div id="zone-status"></div>
+  </div>
+
+  <div id="warning" hidden></div>
+  <div id="notice"></div>
+  <!-- What can be done here and now -->
+  <div id="prompts">
+    <button id="pickup" data-action="interact" hidden><kbd>F</kbd><span id="pickup-label"></span></button>
+    <button id="peace" data-action="truce" hidden><kbd>T</kbd><svg><use href="#icon-flag"/></svg><span id="peace-label"></span></button>
+    <button id="disguise" data-action="disguise" hidden><kbd>X</kbd><span id="disguise-label"></span></button>
+  </div>
+
+  <div id="body-status">
+    <div id="vitals">
+      <div id="armour" hidden><i id="armour-bar"></i></div>
+      <div id="health" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100"><i id="health-bar"></i><span id="health-text"></span></div>
+    </div>
+    <button id="medkits" data-action="heal" aria-label="Use a medkit"><svg><use href="#icon-medkit"/></svg><strong id="medkit-count"></strong><kbd>H</kbd></button>
+  </div>
+  <button id="bombs" data-action="bomb" hidden><svg><use id="bomb-icon" href="#icon-gulal"/></svg><strong id="bomb-count"></strong><kbd>G</kbd></button>
+  <button id="bomb-next" data-action="nextBomb" aria-label="Next kind of bomb" hidden><svg><use href="#icon-next"/></svg></button>
+  <div id="speedometer" hidden><strong id="speed-value"></strong> km/h</div>
+  <div id="slots">
+    <button class="slot" data-action="slot1"><kbd>1</kbd><span class="slot-name"></span><span class="slot-ammo"></span></button>
+    <button class="slot" data-action="slot2"><kbd>2</kbd><span class="slot-name"></span><span class="slot-ammo"></span></button>
+  </div>
+
+  <!-- The large map -->
+  <div id="atlas" hidden>
+    <canvas></canvas>
+    <p><span class="for-mouse">Click a place to mark it, also for your team. M closes the map.</span><button data-action="map">Close the map</button></p>
+  </div>
+
+  <!-- Phones only. `data-toggle` buttons stay on until they are tapped again. -->
+  <div id="touch">
+    <div id="stick"><i></i></div>
+    <button class="round fire" data-action="fire" aria-label="Fire"><svg><use href="#icon-fire"/></svg></button>
+    <button class="round aim" data-action="aim" data-toggle aria-label="Aim"><svg><use href="#icon-aim"/></svg></button>
+    <button class="round jump" data-action="jump" aria-label="Jump"><svg><use href="#icon-jump"/></svg></button>
+    <button class="round crouch" data-action="crouch" aria-label="Crouch"><svg><use href="#icon-crouch"/></svg></button>
+    <button class="round reload" data-action="reload" aria-label="Reload"><svg><use href="#icon-reload"/></svg></button>
+    <button class="round camera" data-action="toggleView" aria-label="Switch between first and third person"><svg><use href="#icon-camera"/></svg></button>
+    <button class="round pause" data-action="pause" aria-label="Pause"><svg><use href="#icon-pause"/></svg></button>
+  </div>
+</div>
+
+<!-- Every screen of the menu. src/ui/Menu.js shows one at a time. -->
+<main id="menu">
+  <section class="screen" data-screen="home">
+    <h1 id="title"><span lang="hi">घेरा</span> Ghera</h1>
+    <p id="home-message">The circle closes in. Land on the island, find a gun and be the last one standing.</p>
+    <label id="name-field">Your name <input id="name" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+    <div id="ways">
+      <button class="way" data-go="quick" disabled><svg viewBox="-3 -3 106 124" aria-hidden="true"><use href="#kite-quick"/></svg><span>Quick match</span></button>
+      <button class="way" data-go="friends" disabled><svg viewBox="-3 -3 106 124" aria-hidden="true"><use href="#kite-friends"/></svg><span>With friends</span></button>
+      <button class="way" data-go="solo" disabled><svg viewBox="-3 -3 106 124" aria-hidden="true"><use href="#kite-solo"/></svg><span>Alone</span></button>
+    </div>
+    <fieldset class="choice" id="teams-home"><legend>Teams</legend>
+      <label><input type="radio" name="teams-home" value="1"><span>Everyone alone</span></label><label><input type="radio" name="teams-home" value="2"><span>Pairs</span></label><label><input type="radio" name="teams-home" value="4"><span>Squads of four</span></label></fieldset>
+    <p id="loading" role="status"><i></i><span>Loading</span></p>
+    <p id="record" hidden></p>
+    <nav><button data-go="fighter" id="to-fighter" hidden>Your fighter</button><button data-go="record">Badges</button><button data-go="settings">Settings</button><button data-go="controls">Controls</button><button data-go="credits">About</button></nav>
+    <p id="credit">Made with <svg id="heart" viewBox="0 0 24 22" role="img" aria-label="a beating heart"><path d="M12 21.4C5.4 16.6 1 12.6 1 7.6 1 3.9 3.8 1 7.2 1c2 0 3.8 1 4.8 2.7C13 2 14.8 1 16.8 1 20.2 1 23 3.9 23 7.6c0 5-4.4 9-11 13.8z"/></svg> by Deepanshu</p>
+  </section>
+
+  <section class="screen" data-screen="fighter" hidden>
+    <h2>Your fighter</h2>
+    <fieldset class="choice" id="soldiers"><legend>Uniform</legend>
+      <label><input type="radio" name="soldier" value="0"><span>Ranger</span></label><label><input type="radio" name="soldier" value="1"><span>Nomad</span></label>
+      <label><input type="radio" name="soldier" value="2"><span>Raider</span></label><label><input type="radio" name="soldier" value="3"><span>Scout</span></label></fieldset>
+    <fieldset id="kites"><legend>Kite</legend></fieldset>
+    <nav><button data-go="home">Done</button></nav>
+  </section>
+
+  <section class="screen" data-screen="record" hidden>
+    <h2>Your badges</h2>
+    <p id="record-message"></p>
+    <ul id="badges"></ul>
+    <nav><button data-go="home">Back</button></nav>
+  </section>
+
+  <section class="screen" data-screen="friends" hidden>
+    <h2>Play with friends</h2>
+    <p>Open a room and send its link to up to nine friends. They need nothing but a browser.</p>
+    <div class="row"><button class="main" data-go="create">Open a room</button></div>
+    <form id="join-form"><label for="code">Or join with a code</label>
+      <div class="row"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button data-go="join">Join</button></div></form>
+    <nav><button data-go="home">Back</button></nav>
+  </section>
+
+  <section class="screen" data-screen="waiting" hidden>
+    <h2 id="waiting-title">Connecting</h2>
+    <p id="waiting-message" role="status"></p>
+    <nav><button data-go="leave">Cancel</button></nav>
+  </section>
+
+  <section class="screen" data-screen="lobby" hidden>
+    <h2 id="lobby-title"></h2>
+    <p id="lobby-message" role="status"></p>
+    <div class="row" id="invite"><button class="main" data-go="share">Send the link</button><button data-go="copy">Copy the link</button></div>
+    <ul id="members"></ul>
+    <fieldset class="choice" id="teams-lobby"><legend>Teams</legend>
+      <label><input type="radio" name="teams-lobby" value="1"><span>Everyone alone</span></label><label><input type="radio" name="teams-lobby" value="2"><span>Pairs</span></label><label><input type="radio" name="teams-lobby" value="4"><span>Squads of four</span></label></fieldset>
+    <div class="row"><button class="main" data-go="start" id="start">Start the match</button></div>
+    <nav><button data-go="leave">Leave</button></nav>
+  </section>
+
+  <section class="screen" data-screen="paused" hidden>
+    <h2 id="paused-title">Paused</h2>
+    <p id="paused-message"></p>
+    <div class="row"><button class="main" data-go="resume">Resume</button></div>
+    <nav><button data-go="settings">Settings</button><button data-go="controls">Controls</button><button data-go="quit">Leave the match</button></nav>
+  </section>
+
+  <section class="screen" data-screen="result" hidden>
+    <div id="story"></div>
+    <div id="result">
+      <h2 id="result-title"></h2>
+      <p id="result-message"></p>
+      <p id="result-badges" hidden></p>
+      <div class="row"><button class="main" data-go="again" id="again">Play again</button><button data-go="watch" id="watch">Fly on as a falcon</button><button data-go="shareStory" id="share-story">Share the picture</button></div>
+      <nav><button data-go="quit">Main menu</button></nav>
+    </div>
+  </section>
+
+  <section class="screen" data-screen="settings" hidden>
+    <h2>Settings</h2>
+    <label class="setting">Sound <input type="range" id="volume" min="0" max="1" step="0.05"></label>
+    <label class="setting">Look speed <input type="range" id="sensitivity" min="0.3" max="2.5" step="0.05"></label>
+    <label class="setting" id="vibration-setting" hidden>Vibration <input type="checkbox" id="vibration"></label>
+    <fieldset class="setting" id="quality"><legend>Picture</legend>
+      <label><input type="radio" name="quality" value="auto"><span>Automatic</span></label><label><input type="radio" name="quality" value="low"><span>Fast</span></label>
+      <label><input type="radio" name="quality" value="medium"><span>Balanced</span></label><label><input type="radio" name="quality" value="high"><span>Beautiful</span></label></fieldset>
+    <p id="speed"></p>
+    <nav><button data-go="back">Back</button></nav>
+  </section>
+
+  <section class="screen" data-screen="controls" hidden>
+    <h2>Controls</h2>
+    <dl id="keys">
+      <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div>
+      <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Crouch</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>Jump; in the air, open or fold the kite</dd></div>
+      <div><dt><kbd>Mouse</kbd></dt><dd>Look</dd></div>
+      <div><dt><kbd>Left click</kbd></dt><dd>Fire</dd></div>
+      <div><dt><kbd>Right click</kbd></dt><dd>Aim</dd></div>
+      <div><dt><kbd>V</kbd></dt><dd>First or third person</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd>Pick up, ring a bell, get into a car</dd></div>
+      <div><dt><kbd>G</kbd></dt><dd>Hold to aim a bomb, let go to throw</dd></div>
+      <div><dt><kbd>B</kbd></dt><dd>Next kind of bomb</dd></div>
+      <div><dt><kbd>T</kbd></dt><dd>Offer or accept peace</dd></div>
+      <div><dt><kbd>Q</kbd></dt><dd>Show your team an enemy or a place</dd></div>
+      <div><dt><kbd>X</kbd></dt><dd>In a field: become a scarecrow</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>Reload</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Use a medkit</dd></div>
+      <div><dt><kbd>1</kbd><kbd>2</kbd></dt><dd>Switch weapon</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Map of the island</dd></div>
+      <div><dt><kbd>N</kbd></dt><dd>Sound on or off</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Menu</dd></div>
+    </dl>
+    <p id="touch-help">Left thumb moves; push the stick past its ring to sprint. Right thumb looks. Hold the pink button to aim a bomb and let go to throw it. Turn your phone sideways for a wider view.</p>
+    <p>What makes this island special: ring the bell on a tower to move the next circle there and to call fallen friends back. Offer peace to an enemy, but whoever breaks it is shown to everybody. Stand still in a field as a scarecrow. After your death, fly on as a falcon and help your team.</p>
+    <nav><button data-go="back">Back</button></nav>
+  </section>
+
+  <section class="screen" data-screen="credits" hidden>
+    <h2>About Ghera</h2>
+    <p>Soldiers and motion capture: Microsoft Rocketbox (MIT). Trees, grass and rocks: EZ-Tree by Daniel Greenheck (MIT).
+    Rifle shots and reloads: DoctorBoomstick (CC BY 4.0). Footsteps: nuFF3 (CC BY 4.0) and Kenney (CC0). Cartridge cases: FST180081 (CC BY 4.0).
+    Other sounds: LilMati, Kenney, micahlg, Rolly-SFX, Modding, jasinski and OpenGameArt contributors (CC0).
+    All recordings were edited. Bell, wind, drums and kite sounds were made for this game. 3D engine: three.js (MIT). Connections: PeerJS (MIT). Typeface: Khand (SIL OFL).</p>
+    <p>Ghera has no accounts, no ads and no tracking. In online matches the players’ devices talk to each other directly, so they can see each other’s internet addresses. <a href="https://gheragame.github.io/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+    <nav><button data-go="home">Back</button></nav>
+  </section>
+
+  <section class="screen" data-screen="failed" hidden>
+    <h2 id="failed-title"></h2>
+    <p id="failed-message"></p>
+    <nav><button data-go="home" id="failed-back">Back</button></nav>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icon-fire" viewBox="0 0 24 24"><path d="M9 21v-9c0-4 1.300-7.500 3-9 1.700 1.500 3 5 3 9v9zM9 16.500h6"/></symbol>
+  <symbol id="icon-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></symbol>
+  <symbol id="icon-jump" viewBox="0 0 24 24"><path d="M5 12l7-7 7 7M12 5v11M6 20h12"/></symbol>
+  <symbol id="icon-crouch" viewBox="0 0 24 24"><path d="M5 10l7 7 7-7M12 17V5M6 21h12"/></symbol>
+  <symbol id="icon-reload" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5M19 3v5h-5"/></symbol>
+  <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M2 12c3-5 6.500-7 10-7s7 2 10 7c-3 5-6.500 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="icon-flag" viewBox="0 0 24 24"><path d="M6 22V3M6 4c5-3 7 3 13 0v9c-6 3-8-3-13 0"/></symbol>
+  <symbol id="icon-next" viewBox="0 0 24 24"><path d="M6 8l6-5 6 5M6 16l6 5 6-5"/></symbol>
+  <symbol id="icon-gulal" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M10 7l2-4 2 4M9 13h.01M14 12h.01M12 17h.01"/></symbol>
+  <symbol id="icon-grenade" viewBox="0 0 24 24"><rect x="7" y="9" width="10" height="12" rx="4"/><path d="M10 9V5h4v4M14 5h4l1 4M7 15h10M12 9v12"/></symbol>
+  <symbol id="icon-patakha" viewBox="0 0 24 24"><path d="M12 3c-3 3 3 5 0 8M7 9l3 3-3 3M17 9l-3 3 3 3M8 17l4 4 4-4M12 11v6"/></symbol>
+  <symbol id="icon-medkit" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+</svg>
+
+<script type="module" src="./game-1774b8cc.js"></script>
+</body>
+</html>
