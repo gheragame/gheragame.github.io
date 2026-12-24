@@ -36,9 +36,10 @@ footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid rgb(251 247 
 
 <h2>When you play online</h2>
 <ul>
-<li>The devices of the players connect to each other directly. The other players in your match see the name, uniform and kite that you have chosen, and what you do in the match.</li>
-<li>To connect, the devices have to exchange their internet addresses (IP addresses). Other players could read yours, and guess your rough area from it. The game does not show it and does not store it.</li>
-<li>To find each other, the devices ask the public introduction service of the <a href="https://peerjs.com/">PeerJS</a> project, and address services (STUN) of <a href="https://policies.google.com/privacy">Google</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>. These services see your IP address, and PeerJS also sees the code of the room. They do not get your player name.</li>
+<li>The other players in your match see the name, uniform and kite that you have chosen, and what you do in the match.</li>
+<li>Players meet on the server of the game, which passes their messages on: name, uniform, kite and what happens in the match. It keeps nothing of that. All it remembers is which codes are in use and a random number for each player, and it forgets both when the room closes. The server runs at <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, which sees the IP addresses of the players, as every internet service does.</li>
+<li>Where the networks permit it, the devices of the players then talk to each other directly, because that is faster. For this they exchange their IP addresses. Other players could read yours, and guess your rough area from it. The game does not show it and does not store it.</li>
+<li>To find out their own public address, the devices ask address services (STUN) of <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://policies.google.com/privacy">Google</a>. These see the IP address and nothing else.</li>
 </ul>
 <p>There is no chat. Choose a player name that does not tell who you are.</p>
 

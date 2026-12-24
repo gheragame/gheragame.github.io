@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ghera</title>
 <meta name="description" content="Ghera is a free 3D battle royale that runs in your browser. Play alone or with friends: send a link, land on the island and be the last one standing.">
-<link rel="stylesheet" href="./styles-3c7afec9.css">
+<link rel="stylesheet" href="./styles-279a250d.css">
 
 <!-- The picture and text that WhatsApp, Instagram and others show for a shared link. Change the address if the game moves. -->
 <meta property="og:type" content="website">
@@ -25,6 +25,14 @@
 <meta name="apple-mobile-web-app-title" content="Ghera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+
+<!-- A browser that is too old cannot even read the game's code. Say so instead of loading forever. -->
+<script>
+  addEventListener('error', function (event) {
+    if (window.game || !/SyntaxError/.test(event.message)) return;
+    document.getElementById('loading').textContent = 'This browser is too old for the game. Please update it. In the Android app, update “Android System WebView” and “Chrome” in the Play Store.';
+  });
+</script>
 </head>
 <body>
 
@@ -158,6 +166,7 @@
     <p id="lobby-message" role="status"></p>
     <div class="row" id="invite"><button class="main" data-go="share">Send the link</button><button data-go="copy">Copy the link</button></div>
     <ul id="members"></ul>
+    <p id="lobby-connection"></p>
     <fieldset class="choice" id="teams-lobby"><legend>Teams</legend>
       <label><input type="radio" name="teams-lobby" value="1"><span>Everyone alone</span></label><label><input type="radio" name="teams-lobby" value="2"><span>Pairs</span></label><label><input type="radio" name="teams-lobby" value="4"><span>Squads of four</span></label></fieldset>
     <div class="row"><button class="main" data-go="start" id="start">Start the match</button></div>
@@ -228,8 +237,9 @@
     <p>Soldiers and motion capture: Microsoft Rocketbox (MIT). Trees, grass and rocks: EZ-Tree by Daniel Greenheck (MIT).
     Rifle shots and reloads: DoctorBoomstick (CC BY 4.0). Footsteps: nuFF3 (CC BY 4.0) and Kenney (CC0). Cartridge cases: FST180081 (CC BY 4.0).
     Other sounds: LilMati, Kenney, micahlg, Rolly-SFX, Modding, jasinski and OpenGameArt contributors (CC0).
-    All recordings were edited. Bell, wind, drums and kite sounds were made for this game. 3D engine: three.js (MIT). Connections: PeerJS (MIT). Typeface: Khand (SIL OFL).</p>
-    <p>Ghera has no accounts, no ads and no tracking. In online matches the players’ devices talk to each other directly, so they can see each other’s internet addresses. <a href="https://gheragame.github.io/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+    All recordings were edited. Bell, wind, drums and kite sounds were made for this game. 3D engine: three.js (MIT). Typeface: Khand (SIL OFL).</p>
+    <p id="version">Version 2.1.0, build 61c94044</p>
+    <p>Ghera has no accounts, no ads and no tracking. In online matches, messages between players go through our server or directly from device to device. Devices that talk directly can see each other’s internet addresses. <a href="https://gheragame.github.io/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
     <nav><button data-go="home">Back</button></nav>
   </section>
 
@@ -256,6 +266,6 @@
   <symbol id="icon-medkit" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
 </svg>
 
-<script type="module" src="./game-1774b8cc.js"></script>
+<script type="module" src="./game-61c94044.js"></script>
 </body>
 </html>
