@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ghera</title>
 <meta name="description" content="Ghera is a free 3D battle royale that runs in your browser. Play alone or with friends: send a link, land on the island and be the last one standing.">
-<link rel="stylesheet" href="./styles-279a250d.css">
+<link rel="stylesheet" href="./styles-3bd07772.css">
 
 <!-- The picture and text that WhatsApp, Instagram and others show for a shared link. Change the address if the game moves. -->
 <meta property="og:type" content="website">
@@ -126,7 +126,7 @@
       <label><input type="radio" name="teams-home" value="1"><span>Everyone alone</span></label><label><input type="radio" name="teams-home" value="2"><span>Pairs</span></label><label><input type="radio" name="teams-home" value="4"><span>Squads of four</span></label></fieldset>
     <p id="loading" role="status"><i></i><span>Loading</span></p>
     <p id="record" hidden></p>
-    <nav><button data-go="fighter" id="to-fighter" hidden>Your fighter</button><button data-go="record">Badges</button><button data-go="settings">Settings</button><button data-go="controls">Controls</button><button data-go="credits">About</button></nav>
+    <nav><button data-go="fighter" id="to-fighter" hidden>Your fighter</button><button data-go="record">Badges</button><button data-go="settings">Settings</button><button data-go="controls">Controls</button><button data-go="credits">About</button><button data-go="install" id="to-install" hidden>Install</button></nav>
     <p id="credit">Made with <svg id="heart" viewBox="0 0 24 22" role="img" aria-label="a beating heart"><path d="M12 21.4C5.4 16.6 1 12.6 1 7.6 1 3.9 3.8 1 7.2 1c2 0 3.8 1 4.8 2.7C13 2 14.8 1 16.8 1 20.2 1 23 3.9 23 7.6c0 5-4.4 9-11 13.8z"/></svg> by Deepanshu</p>
   </section>
 
@@ -137,6 +137,16 @@
       <label><input type="radio" name="soldier" value="2"><span>Raider</span></label><label><input type="radio" name="soldier" value="3"><span>Scout</span></label></fieldset>
     <fieldset id="kites"><legend>Kite</legend></fieldset>
     <nav><button data-go="home">Done</button></nav>
+  </section>
+
+  <!-- How to put the game on the home screen. src/core/Install.js knows which of the ways fits. -->
+  <section class="screen" data-screen="install" hidden>
+    <h2>Install Ghera</h2>
+    <p>Ghera gets its own icon next to your other apps, fills the whole screen and starts faster. It is free, and you need no app store.</p>
+    <ol class="way-to-install" data-way="android"><li>Open the menu of your browser. In Chrome, those are the three dots at the top.</li><li>Tap “Add to Home screen” or “Install app”.</li><li>Tap “Install”.</li></ol>
+    <ol class="way-to-install" data-way="apple"><li>Tap the Share button of your browser, a square with an arrow that points up. In new versions of Safari, tap the three dots first.</li><li>Scroll down and tap “Add to Home Screen”.</li><li>Tap “Add”.</li></ol>
+    <ol class="way-to-install" data-way="elsewhere"><li>This window belongs to another app and cannot install anything. Open its menu at the top.</li><li>Tap “Open in browser”, or open gheragame.github.io in Chrome or Safari.</li><li>Tap “Install” there again.</li></ol>
+    <nav><button data-go="home">Back</button></nav>
   </section>
 
   <section class="screen" data-screen="record" hidden>
@@ -238,7 +248,7 @@
     Rifle shots and reloads: DoctorBoomstick (CC BY 4.0). Footsteps: nuFF3 (CC BY 4.0) and Kenney (CC0). Cartridge cases: FST180081 (CC BY 4.0).
     Other sounds: LilMati, Kenney, micahlg, Rolly-SFX, Modding, jasinski and OpenGameArt contributors (CC0).
     All recordings were edited. Bell, wind, drums and kite sounds were made for this game. 3D engine: three.js (MIT). Typeface: Khand (SIL OFL).</p>
-    <p id="version">Version 2.1.0, build ff0cf0f6</p>
+    <p id="version">Version 2.1.0, build e04ae177</p>
     <p>Ghera has no accounts, no ads and no tracking. In online matches, messages between players go through our server or directly from device to device. Devices that talk directly can see each other’s internet addresses. <a href="https://gheragame.github.io/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
     <nav><button data-go="home">Back</button></nav>
   </section>
@@ -266,6 +276,6 @@
   <symbol id="icon-medkit" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
 </svg>
 
-<script type="module" src="./game-ff0cf0f6.js"></script>
+<script type="module" src="./game-e04ae177.js"></script>
 </body>
 </html>

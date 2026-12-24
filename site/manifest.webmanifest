@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "Ghera",
   "short_name": "Ghera",
-  "description": "A battle royale on an island. Play alone or with friends, right in the browser.",
+  "description": "A free battle royale on an island. Fly in on a kite, find a gun and be the last one standing, alone or with friends.",
   "start_url": "./",
   "display": "fullscreen",
   "orientation": "landscape",
@@ -22,6 +23,26 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./assets/store/kite.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "label": "You fly to the island on your own kite"
+    },
+    {
+      "src": "./assets/store/jeep.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "label": "Drive a jeep through villages and fields"
+    },
+    {
+      "src": "./assets/store/truce.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "label": "Offer other players a truce"
     }
   ]
 }
