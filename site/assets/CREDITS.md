@@ -1,6 +1,8 @@
 # Credits
 
-Everything here may be used commercially. Entries marked **CC BY 4.0** ask for credit: name the author and the licence, as the Credits in the game menu do.
+Ghera © 2026 Deepanshu Saini. All rights reserved. Please do not copy the game or publish it anywhere else.
+
+The parts listed here come from others and keep their own licences. Entries marked **CC BY 4.0** ask for credit: name the author and the licence, as “About” in the game menu does.
 
 ## Models, animation and pictures
 
@@ -8,7 +10,7 @@ Everything here may be used commercially. Entries marked **CC BY 4.0** ask for c
 | --- | --- | --- | --- |
 | `soldiers/*` | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox): four avatars and motion-captured clips | MIT | Uniforms recoloured, flags and insignia removed, three levels of detail, converted to glTF |
 | `nature/*`, `textures/grass_*`, `textures/dirt_*` | [EZ-Tree](https://github.com/dgreenheck/ez-tree) by Daniel Greenheck | MIT | New trees generated, rocks simplified, colours adjusted. The bark pictures in EZ-Tree come from Poly Haven and texturecan.com |
-| All other `textures/*`, `icon*` and `preview.jpg` | Made for this project by code | Yours | |
+| All other `textures/*`, `icon*` and `preview.jpg` | Made for Ghera | © 2026 Deepanshu Saini | |
 
 ## Sounds
 
@@ -28,7 +30,7 @@ All recordings were cut, mixed and levelled for this game.
 | `body_*` | [freesound 383882](https://freesound.org/s/383882/) | CC0 |
 | `pump`, `heartbeat` | [OpenGameArt](https://opengameart.org) contributors | CC0 |
 | `step_*` (surface layer), `impact_*`, `take_*`, `draw_weapon`, `bandage`, `hit_kill`, `button`, parts of `fall` and `body_*` | [Kenney](https://kenney.nl) | CC0 |
-| `whizz_*`, `hit`, `zone_*` | Made for this project by code | Yours |
+| `whizz_*`, `hit`, `zone_*` | Made for Ghera | © 2026 Deepanshu Saini |
 
 ## Software and type
 
